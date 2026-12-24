@@ -1,5 +1,6 @@
 ﻿import 'package:flutter/material.dart';
 import 'cybercrime_awareness_screen.dart';
+import 'admin_dashboard_screen.dart';
 import 'digital_footprint_screen.dart';
 import 'email_security_screen.dart';
 import 'faq_screen.dart';
@@ -7,6 +8,7 @@ import 'privacy_policy_screen.dart';
 import 'scam_detection_tools_screen.dart';
 import 'smartphone_security_screen.dart';
 import '../state/progress_store.dart';
+import '../state/admin_store.dart';
 import 'encryption_explainer_screen.dart';
 import 'permissions_guide_screen.dart';
 import 'public_wifi_safety_screen.dart';
@@ -575,10 +577,24 @@ class _Header extends StatelessWidget {
             ],
           ),
         ),
-        GestureDetector(
-          onTap: () {
-            Navigator.of(context).push(MaterialPageRoute(builder: (_) => const DailyTipsScreen()));
-          },
+        const _NotificationButton(),
+      ],
+    );
+  }
+}
+
+class _NotificationButton extends StatelessWidget {
+  const _NotificationButton();
+
+  @override
+  Widget build(BuildContext context) {
+    final store = AdminScope.of(context);
+    return AnimatedBuilder(
+      animation: store,
+      builder: (context, _) {
+        final count = store.activeNotifications.length;
+        return GestureDetector(
+          onTap: () => _showNotifications(context, store),
           child: Container(
             width: 44,
             height: 44,
@@ -591,23 +607,74 @@ class _Header extends StatelessWidget {
               alignment: Alignment.center,
               children: [
                 const Icon(Icons.notifications_none_rounded, color: Colors.white70),
-                Positioned(
-                  top: 10,
-                  right: 10,
-                  child: Container(
-                    width: 8,
-                    height: 8,
-                    decoration: const BoxDecoration(
-                      color: Color(0xFF00E5A0),
-                      shape: BoxShape.circle,
+                if (count > 0)
+                  Positioned(
+                    top: 5,
+                    right: 5,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+                      decoration: const BoxDecoration(color: Color(0xFF00E5A0), shape: BoxShape.circle),
+                      constraints: const BoxConstraints(minWidth: 16, minHeight: 16),
+                      child: Text('$count', textAlign: TextAlign.center, style: const TextStyle(color: Color(0xFF062A1E), fontSize: 10, fontWeight: FontWeight.w800)),
                     ),
                   ),
-                ),
               ],
             ),
           ),
+        );
+      },
+    );
+  }
+
+  void _showNotifications(BuildContext context, AdminStore store) {
+    final items = store.activeNotifications;
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: const Color(0xFF0F2230),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
+      builder: (sheetContext) => Padding(
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Row(children: [Icon(Icons.notifications_active_rounded, color: Color(0xFF00E5A0)), SizedBox(width: 10), Text('App Notifications', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700))]),
+            const SizedBox(height: 6),
+            Text('${items.length} active', style: const TextStyle(color: Colors.white54, fontSize: 12.5)),
+            const SizedBox(height: 14),
+            if (items.isEmpty)
+              const Text('No active notifications right now. Create one in the Admin Dashboard.', style: TextStyle(color: Colors.white60, fontSize: 13.5, height: 1.6))
+            else
+              ...items.map((n) => Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(color: Colors.white.withOpacity(0.04), borderRadius: BorderRadius.circular(14), border: Border.all(color: const Color(0xFFCE93D8).withOpacity(0.25))),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(n.title, style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w700)),
+                        const SizedBox(height: 5),
+                        Text(n.body, style: TextStyle(color: Colors.white.withOpacity(0.68), fontSize: 12.5, height: 1.5)),
+                        const SizedBox(height: 6),
+                        Text(n.audience, style: const TextStyle(color: Color(0xFF7FFFD4), fontSize: 11)),
+                      ]),
+                    ),
+                  )),
+            const SizedBox(height: 10),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                TextButton(onPressed: () { Navigator.of(sheetContext).pop(); Navigator.of(context).push(MaterialPageRoute(builder: (_) => const DailyTipsScreen())); }, child: const Text('Daily Tips')),
+                ElevatedButton.icon(
+                  onPressed: () { Navigator.of(sheetContext).pop(); Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AdminDashboardScreen())); },
+                  icon: const Icon(Icons.admin_panel_settings_rounded, size: 17),
+                  label: const Text('Manage'),
+                  style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF00E5A0), foregroundColor: const Color(0xFF062A1E)),
+                ),
+              ],
+            ),
+          ],
         ),
-      ],
+      ),
     );
   }
 }
@@ -1360,6 +1427,27 @@ class _ProgressTab extends StatelessWidget {
                   )),
               const SizedBox(height: 24),
               InkWell(
+                onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AdminDashboardScreen())),
+                borderRadius: BorderRadius.circular(16),
+                child: Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(color: const Color(0xFF0F2230), borderRadius: BorderRadius.circular(16), border: Border.all(color: const Color(0xFF64B5F6).withOpacity(0.22))),
+                  child: const Row(
+                    children: [
+                      Icon(Icons.admin_panel_settings_rounded, color: Color(0xFF64B5F6), size: 22),
+                      SizedBox(width: 12),
+                      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text('Admin Dashboard', style: TextStyle(color: Colors.white, fontSize: 14.5, fontWeight: FontWeight.w700)),
+                        SizedBox(height: 3),
+                        Text('Manage modules, quizzes, content, and notifications', style: TextStyle(color: Colors.white54, fontSize: 12)),
+                      ])),
+                      Icon(Icons.chevron_right_rounded, color: Colors.white38),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              InkWell(
                 onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PrivacyPolicyScreen())),
                 borderRadius: BorderRadius.circular(16),
                 child: Container(
@@ -1687,6 +1775,9 @@ class _AchievementTile extends StatelessWidget {
     );
   }
 }
+
+
+
 
 
 
