@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import '../widgets/complete_lesson_button.dart';
 
 class EducationScreen extends StatelessWidget {
@@ -97,7 +97,7 @@ class EducationScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 28),
                         const _SectionHeader(
-                          icon: Icons.person_shield_rounded,
+                          icon: Icons.shield_rounded,
                           title: 'Protecting Personal Information',
                           color: Color(0xFF64B5F6),
                         ),

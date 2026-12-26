@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import '../widgets/complete_lesson_button.dart';
 
 class PersonalInfoProtectionScreen extends StatelessWidget {
@@ -62,7 +62,7 @@ class PersonalInfoProtectionScreen extends StatelessWidget {
                                   color: const Color(0xFF64B5F6).withOpacity(0.15),
                                   borderRadius: BorderRadius.circular(16),
                                 ),
-                                child: const Icon(Icons.person_shield_rounded, color: Color(0xFF64B5F6), size: 28),
+                                child: const Icon(Icons.shield_rounded, color: Color(0xFF64B5F6), size: 28),
                               ),
                               const SizedBox(height: 14),
                               const Text(

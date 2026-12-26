@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'cybercrime_awareness_screen.dart';
 import 'admin_dashboard_screen.dart';
 import 'digital_footprint_screen.dart';
@@ -324,7 +324,7 @@ class _HomeTab extends StatelessWidget {
               Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PersonalInfoProtectionScreen()));
             },
             child: const _AwarenessCard(
-              icon: Icons.person_shield_outlined,
+              icon: Icons.shield_outlined,
               title: 'Personal Info Protection',
               description: 'Learn how to protect your name, phone number, address, photos, and documents online.',
               tag: 'New',
@@ -454,7 +454,7 @@ class _HomeTab extends StatelessWidget {
               Navigator.of(context).push(MaterialPageRoute(builder: (_) => const DigitalFootprintScreen()));
             },
             child: const _AwarenessCard(
-              icon: Icons.footprints_rounded,
+              icon: Icons.track_changes_rounded,
               title: 'Digital Footprint',
               description: 'See how online activity creates traces and how to manage them.',
               tag: 'Guide',

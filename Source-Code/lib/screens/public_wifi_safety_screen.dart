@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import '../widgets/complete_lesson_button.dart';
 
 class PublicWifiSafetyScreen extends StatefulWidget {
@@ -143,9 +143,9 @@ class _PublicWifiSafetyScreenState extends State<PublicWifiSafetyScreen> {
           SizedBox(height: 10),
           _RiskTile(icon: Icons.swap_horiz_rounded, color: Color(0xFFCE93D8), title: 'Man-in-the-middle attacks', detail: 'Attackers secretly relay or alter your connection, even redirecting you to fake login pages.'),
           SizedBox(height: 10),
-          _RiskTile(icon: Icons.gpp_malware_rounded, color: Color(0xFF64B5F6), title: 'Malware & pop-ups', detail: 'Fake update prompts or injected ads can push harmful apps or files onto your device.'),
+          _RiskTile(icon: Icons.gpp_bad_rounded, color: Color(0xFF64B5F6), title: 'Malware & pop-ups', detail: 'Fake update prompts or injected ads can push harmful apps or files onto your device.'),
           SizedBox(height: 10),
-          _RiskTile(icon: Icons.file_access_outlined, color: Color(0xFF00B8D4), title: 'File & device exposure', detail: 'With sharing enabled, others on the same network may browse shared folders or devices.'),
+          _RiskTile(icon: Icons.folder_shared_outlined, color: Color(0xFF00B8D4), title: 'File & device exposure', detail: 'With sharing enabled, others on the same network may browse shared folders or devices.'),
         ];
       case 1:
         return const [
@@ -155,7 +155,7 @@ class _PublicWifiSafetyScreenState extends State<PublicWifiSafetyScreen> {
           SizedBox(height: 12),
           _InfoTile(icon: Icons.wifi_tethering_rounded, color: Color(0xFFFF8A65), title: 'Unencrypted traffic (HTTP)', detail: 'Without HTTPS, data travels in plain text and can be read by anyone capturing the network traffic.'),
           SizedBox(height: 10),
-          _InfoTile(icon: Icons.add_wifi_rounded, color: Color(0xFFFFB74D), title: 'Rogue / lookalike hotspots', detail: 'A fake access point with a trusted name auto-connects or lures you in, giving the attacker control of your traffic.'),
+          _InfoTile(icon: Icons.wifi_tethering_error_rounded, color: Color(0xFFFFB74D), title: 'Rogue / lookalike hotspots', detail: 'A fake access point with a trusted name auto-connects or lures you in, giving the attacker control of your traffic.'),
           SizedBox(height: 10),
           _InfoTile(icon: Icons.dns_rounded, color: Color(0xFFCE93D8), title: 'DNS spoofing & fake pages', detail: 'Attackers redirect real-looking domains to fake sites to steal passwords and payment info.'),
           SizedBox(height: 10),

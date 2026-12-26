@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import '../widgets/complete_lesson_button.dart';
 
 class CybercrimeAwarenessScreen extends StatefulWidget {
@@ -23,7 +23,7 @@ class _CybercrimeAwarenessScreenState extends State<CybercrimeAwarenessScreen> {
       prevention: 'Verify the sender, type real URLs yourself, never share OTPs, and enable 2FA.',
     ),
     _Threat(
-      icon: Icons.gpp_malware_rounded,
+      icon: Icons.gpp_bad_rounded,
       color: Color(0xFFFFB74D),
       title: 'Malware & Ransomware',
       summary: 'Harmful software that damages devices, spies on you, or locks your files for payment.',

@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import '../widgets/complete_lesson_button.dart';
 
 class EmailSecurityScreen extends StatefulWidget {
@@ -26,7 +26,7 @@ class _EmailSecurityScreenState extends State<EmailSecurityScreen> {
       _Item(icon: Icons.attach_file_rounded, color: Color(0xFFFF8A65), title: 'Don\'t open unexpected attachments', detail: 'Unsolicited invoices, receipts, or "documents" are common malware delivery tricks — even from familiar names.'),
       _Item(icon: Icons.description_outlined, color: Color(0xFFFFB74D), title: 'Watch risky file types', detail: 'Be cautious with .exe, .zip, .rar, .js, .vbs, and macro-enabled Office files (.docm, .xlsm).'),
       _Item(icon: Icons.question_mark_rounded, color: Color(0xFF64B5F6), title: 'Verify before opening', detail: 'Confirm with the sender through another channel if an attachment is unexpected or the message feels off.'),
-      _Item(icon: Icons.scan_line_rounded, color: Color(0xFF00E5A0), title: 'Scan with security software', detail: 'Keep antivirus and email spam/phishing filters on; let built-in scanners check attachments before download.'),
+      _Item(icon: Icons.qr_code_scanner_rounded, color: Color(0xFF00E5A0), title: 'Scan with security software', detail: 'Keep antivirus and email spam/phishing filters on; let built-in scanners check attachments before download.'),
       _Item(icon: Icons.cloud_off_rounded, color: Color(0xFFCE93D8), title: 'Never enable unknown macros', detail: 'Malicious Office macros can install malware. Only enable content from verified, trusted sources.'),
     ],
     [

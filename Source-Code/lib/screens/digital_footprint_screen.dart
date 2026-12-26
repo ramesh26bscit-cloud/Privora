@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import '../widgets/complete_lesson_button.dart';
 
 class DigitalFootprintScreen extends StatefulWidget {
@@ -163,7 +163,7 @@ class _DigitalFootprintScreenState extends State<DigitalFootprintScreen> {
             width: 52,
             height: 52,
             decoration: BoxDecoration(color: const Color(0xFFCE93D8).withOpacity(0.15), borderRadius: BorderRadius.circular(16)),
-            child: const Icon(Icons.footprints_rounded, color: Color(0xFFCE93D8), size: 28),
+            child: const Icon(Icons.track_changes_rounded, color: Color(0xFFCE93D8), size: 28),
           ),
           const SizedBox(height: 14),
           const Text('Everything Leaves a Trace', style: TextStyle(color: Colors.white, fontSize: 23, fontWeight: FontWeight.w800, height: 1.2)),
